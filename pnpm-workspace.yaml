@@ -41,3 +41,4 @@ overrides:
   semver@^7: ^7.8.6
   ws: ^8.23.0
   zod: ^4.6.7
+  parse5@^7: ^8.1.1
