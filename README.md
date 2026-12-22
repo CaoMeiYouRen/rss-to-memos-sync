@@ -7,7 +7,7 @@
   <a href="https://github.com/CaoMeiYouRen/rss-to-memos-sync/actions?query=workflow%3ARelease" target="_blank">
     <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/CaoMeiYouRen/rss-to-memos-sync/release.yml?branch=master">
   </a>
-  <img src="https://img.shields.io/badge/node-%3E%3D16-blue.svg" />
+  <img src="https://img.shields.io/badge/node-%3E%3D22.13.0-blue.svg" />
   <a href="https://github.com/CaoMeiYouRen/rss-to-memos-sync#readme" target="_blank">
     <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg" />
   </a>
@@ -30,7 +30,7 @@
 ## 📦 依赖要求
 
 
-- node >=16
+- node >=22.13.0
 
 ## 🚀 安装
 
