@@ -50,6 +50,10 @@ npm run start
 npm run dev
 ```
 
+## 🔐 安全与依赖约束
+
+不可信 RSS/接口 HTML 会先校验 UTF-8 体积（2 MiB）与开/闭标签样序列保守上界（`<`/`</`+字母，10,000，不解析 HTML 词法状态，注释/脚本/属性内文本也可能计入），在 `cheerio.load` 解析阶段限制创建的元素节点数（10,000），解析后、任何 cheerio 选择器/遍历/HTML 转换前还会基于真实 DOM 校验元素节点数（10,000）与嵌套深度（128，含 html/head/body 包装）；超限文章该篇同步失败并计入失败计数，不中断同批其他文章。`parse5-htmlparser2-tree-adapter@7.1.0` 仅从 cheerio 已用传递依赖提升为直接依赖，未升级 domutils。`domutils@3.2.2` 的 Dependabot High #263/#264 受控豁免及同源 moderate 告警的复查安排、可达性评估、缓解细节、复审日期（2027-03-31）与移除条件见 [docs/security-waivers.md](./docs/security-waivers.md)。
+
 ## 🔧 编译
 
 ```sh

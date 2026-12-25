@@ -1,13 +1,13 @@
 import { Hono } from 'hono'
 import { HTTPException } from 'hono/http-exception'
 import { env, getRuntimeKey } from 'hono/adapter'
-import * as cheerio from 'cheerio'
 import { bearerAuth } from 'hono/bearer-auth'
 import { Article, Bindings } from '../types'
 import { filterArticles } from '@/utils/rss-helper'
 import { Api, V1Visibility } from '@/apis/memos'
 import { logger } from '@/middlewares/logger'
 import { htmlToMarkdown } from '@/utils/helper'
+import { assertHtmlWithinLimits, loadHtmlWithGuard } from '@/utils/html-parser'
 
 const app = new Hono<{ Bindings: Bindings }>()
 
@@ -98,6 +98,8 @@ app.post('/syncFromArticles', async (c) => {
 
             // TODO 应当检查 content 是否包含 title 的内容
             let content = article.content || ''
+            // 校验原始 HTML 复杂度，避免超大/畸形内容在标签拼接与正则处理阶段放大开销
+            assertHtmlWithinLimits(content)
             // 检查 content 中是否包含 #NoSync (不区分大小写)，如果有，则不同步
             if (/#No(-?)Sync/i.test(content)) {
                 await D1.prepare('INSERT INTO article (link, content) VALUES (?,?)').bind(link, content).run()
@@ -125,8 +127,8 @@ app.post('/syncFromArticles', async (c) => {
             }
             // 在 content 末尾追加 原文链接
             content = `${content}<br/>原文链接：<a href="${link}">${link}</a>`
-            // 如果存在图片，则转存图片到 R2
-            const $ = cheerio.load(content)
+            // 解析前限制体积与标签数量；加载时限制解析阶段创建节点数，解析后在任何选择器/遍历前校验真实 DOM 深度与节点数
+            const $ = loadHtmlWithGuard(content)
             const images = $('img')
             if (images?.length) {
                 const uploaderUrl = new URL(UPLOADER_URL)

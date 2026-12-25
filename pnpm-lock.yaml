@@ -81,6 +81,9 @@ importers:
       p-queue:
         specifier: ^10.0.0
         version: 10.0.0
+      parse5-htmlparser2-tree-adapter:
+        specifier: ^7.1.0
+        version: 7.1.0
       rss-parser:
         specifier: ^3.13.0
         version: 3.13.0
